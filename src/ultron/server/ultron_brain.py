@@ -232,6 +232,31 @@ TOOLS = [
     {
         "type": "function",
         "function": {
+            "name": "move_arm_to",
+            "description": (
+                "Moves the robot arm's end-effector to a point on the table. "
+                "Coordinates are in centimeters, with the origin (0, 0) at the arm's base. "
+                "X points forward and Y points to the left."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "position_x": {
+                        "type": "number",
+                        "description": "Target X in cm, from 10 to 30.",
+                    },
+                    "position_y": {
+                        "type": "number",
+                        "description": "Target Y in cm, from -20 to 20.",
+                    },
+                },
+                "required": ["position_x", "position_y"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
             "name": "app_usage",
             "description": "How long the user used each app on their Windows PC (minutes per app) and which app is open now.",
             "parameters": {
